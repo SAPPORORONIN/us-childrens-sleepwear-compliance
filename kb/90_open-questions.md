@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | ~~U-01~~ | 美国法典官方站上 15 U.S.C. 1278a（儿童产品铅含量）和 15 U.S.C. 2063（产品认证和标签）的原文，用来替换康奈尔 LII 转载本（CP-06、CP-09），之后把相关 🟡 改为 ✅ | https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section1278a&num=0&edition=prelim ；https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section2063&num=0&edition=prelim | ✔ 2026-12-13：官方站另一地址可读，已逐字对照并改登记为官方站（CP-06、CP-09） | 30 |
 | ~~U-02~~ | CPSC 常见问题页的答案原文：邻苯页 “What child care articles are covered by the prohibition concerning phthalates?” 一问；抽绳页 “What does "upper outerwear" include?” 一问。两页自动读取时只显示问题、不显示答案，需要在浏览器展开后复制答案 | https://www.cpsc.gov/FAQ/Phthalates ；https://www.cpsc.gov/FAQ/Drawstrings-in-Children%E2%80%99s-Upper-Outerwear | ✔ 2026-12-13：答案已从官方页面展开后人工摘录（CP-16、CP-17） | 31 |
-| U-03 | CPSC 儿童睡衣常见问题 4 问的答案原文，用来复核 FF-18 的摘录：“What kind of robes are subject to the children's sleepwear standards?”“Are all one-piece children's garments considered children's sleepwear?”“Are wearable baby sleep blankets/sleeping bags subject to the children's sleepwear standards?”“Are there additional requirements for children's sleepwear?”。自动读取只显示问题 | https://www.cpsc.gov/FAQ/Childrens-Sleepwear | ❓ 2026-12-13：第 10 章和术语表中依据 FF-18 的内容暂标 🟡 | 10、91 |
+| ~~U-03~~ | CPSC 儿童睡衣常见问题的答案原文，用来复核 FF-18 的摘录：第 3 问“What is children’s sleepwear that is subject to 16 C.F.R. parts 1615 and 1616?”、第 6 问“Are all one-piece children’s garments considered children’s sleepwear?”、第 8 问“What kind of robes are subject to the children’s sleepwear standards?”、第 9 问“Are wearable baby sleep blankets/sleeping bags subject to the children’s sleepwear standards?”。自动读取只显示问题 | https://www.cpsc.gov/FAQ/Childrens-Sleepwear | ✔ 2026-12-13：答案已从官方页面展开后人工摘录，第 10 章和术语表按带条件的原文改写（FF-18） | 10、91 |
 
 ## B. 需要律师意见
 
