@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美国儿童睡衣合规手册</title>
+<style>/* VOICE  工作：品牌方采购办审核供应商儿童睡衣文件时随手查
+   IDEA   一份整齐的工作底稿：法规原句、来源编号、待查项一眼分得清
+   COLOUR 铝灰底 #e9eaec、白纸面、近黑墨色、唯一强调色橙 #ff4f00；夜间 #141517
+   TYPE   系统无衬线：Segoe UI Variable / 微软雅黑 UI / 苹方；编号用等宽
+   LAYOUT 左侧目录 + 右侧纸面；章头大标题和统计；窄屏目录收起
+   本样式取自 us-toy-compliance 手册，去掉了年龄标尺、评审工作台、5 步流程条和年龄导读页的样式。 */
+
+:root{
+  color-scheme:light;
+  --bg:#e9eaec; --paper:#ffffff; --paper2:#f3f4f5; --ink:#121316; --ink2:#555a62; --line:#d9dbde; --line2:#c4c7cc;
+  --acc:#ff4f00; --acc-ink:#c23a00; --acc-soft:#ffe8dd; --bar:#2b2e34; --bar-ink:#ffffff;
+  --ok:#14804a; --y:#a87900; --q:#cc2f2a;
+  --idea-bg:#fff2bf; --q-bg:#ffe1de; --lawyer-bg:#fff5ec; --lawyer-line:#f1c9a7;
+  --sans:"Segoe UI Variable Text","Segoe UI","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --disp:"Segoe UI Variable Display","Segoe UI","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono","JetBrains Mono",Consolas,"Microsoft YaHei UI",monospace;
+  --nav-w:300px; --top-h:58px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --bg:#141517; --paper:#1c1d21; --paper2:#25272c; --ink:#ececee; --ink2:#a3a7ae; --line:#33363c; --line2:#454950;
+    --acc:#ff6a24; --acc-ink:#ff8a50; --acc-soft:#3b2115; --bar:#c8cbd1; --bar-ink:#141517;
+    --ok:#4cc184; --y:#e0b43a; --q:#ff6b63;
+    --idea-bg:#4a3c06; --q-bg:#4f2220; --lawyer-bg:#2c2119; --lawyer-line:#5b3c26;
+  }
+}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141517;--paper:#1c1d21;--paper2:#25272c;--ink:#ececee;--ink2:#a3a7ae;--line:#33363c;--line2:#454950;--acc:#ff6a24;--acc-ink:#ff8a50;--acc-soft:#3b2115;--bar:#c8cbd1;--bar-ink:#141517;--ok:#4cc184;--y:#e0b43a;--q:#ff6b63;--idea-bg:#4a3c06;--q-bg:#4f2220;--lawyer-bg:#2c2119;--lawyer-line:#5b3c26}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--top-h) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc-ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.84em;background:var(--paper2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);background:var(--paper2);border-radius:8px;padding:16px 18px;overflow-x:auto;line-height:1.55;font-size:13.5px}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+::selection{background:var(--acc-soft)}
+
+/* 顶栏 */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top-h);z-index:30;display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap;flex:0 1 auto}
+.brand:hover{text-decoration:none}
+.mark{width:26px;height:26px;flex:none}
+.mark .m1{fill:var(--ink)} .mark .m2{fill:var(--acc)}
+.bt{font:700 16px/1.2 var(--disp);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+.ver{font:12px var(--mono);color:var(--ink2);margin-right:8px}
+.search{position:relative;flex:1 1 auto;max-width:520px}
+#q{width:100%;height:38px;padding:0 40px 0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--paper2);color:var(--ink);font:15px var(--sans)}
+#q:focus{outline:2px solid var(--acc);outline-offset:-1px;background:var(--paper)}
+.search kbd{position:absolute;right:10px;top:9px;font:12px var(--mono);color:var(--ink2);border:1px solid var(--line2);border-radius:4px;padding:0 6px;line-height:18px}
+.tools{display:flex;gap:8px;margin-left:auto;align-items:center}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg span{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);font-size:13.5px;cursor:pointer;white-space:nowrap;user-select:none}
+.tg span:hover{border-color:var(--ink)}
+.tg input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tg input:focus-visible+span{outline:2px solid var(--acc)}
+.ib{background:none;border:1px solid var(--line2);color:var(--ink);border-radius:8px;height:34px;padding:0 12px;cursor:pointer;font:13.5px var(--sans);white-space:nowrap}
+.ib:hover{border-color:var(--ink)}
+#navbtn{display:none;width:38px;padding:0;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+#navbtn span{display:block;width:16px;height:2px;background:var(--ink);border-radius:1px}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--acc);transition:width .08s linear}
+
+/* 目录 */
+#nav{position:fixed;top:var(--top-h);bottom:0;left:0;width:var(--nav-w);overflow-y:auto;padding:14px 10px 60px;font-size:14px;scrollbar-width:thin}
+.np{margin:18px 10px 6px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+/* 板块颜色（g1 = 开始，g2 起依次为第 1、2、3… 部分）：低饱和的暗色系，色相拉开，便于区分；橙色仍只给当前位置的指针
+   --pc 色块 / 左边色条 / 底色，--pi 文字；--tint 底色浓度 */
+#nav{--tint:11%}
+.g1{--pc:#5f6670;--pi:#5f6670}  /* 开始：石板灰 */
+.g2{--pc:#7d3f4c;--pi:#7d3f4c}  /* 第 1 部分：酒红 */
+.g3{--pc:#8a4f2e;--pi:#7f4828}  /* 第 2 部分：铜褐 */
+.g4{--pc:#33597d;--pi:#33597d}  /* 第 3 部分：钢蓝 */
+.g5{--pc:#5c6630;--pi:#55602b}  /* 第 4 部分：苔绿 */
+.g6{--pc:#3d6a48;--pi:#3d6a48}  /* 第 5 部分：森林绿 */
+.g7{--pc:#82622a;--pi:#7a5b25}  /* 第 6 部分：赭黄 */
+.g8{--pc:#63467a;--pi:#63467a}  /* 第 7 部分：梅紫 */
+.g9{--pc:#6b5a4a;--pi:#6b5a4a}  /* 第 8 部分：赭褐 */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #nav{--tint:16%}
+  :root:not([data-theme=light]) .g1{--pc:#7d848e;--pi:#b4bac3}
+  :root:not([data-theme=light]) .g2{--pc:#9a5e6b;--pi:#d9aab4}
+  :root:not([data-theme=light]) .g3{--pc:#a86f4f;--pi:#e3b9a0}
+  :root:not([data-theme=light]) .g4{--pc:#56789a;--pi:#a9c0d8}
+  :root:not([data-theme=light]) .g5{--pc:#7c8650;--pi:#c6cf9c}
+  :root:not([data-theme=light]) .g6{--pc:#5c8a67;--pi:#a8cdb1}
+  :root:not([data-theme=light]) .g7{--pc:#a1824a;--pi:#dcc595}
+  :root:not([data-theme=light]) .g8{--pc:#82689a;--pi:#c8b3dc}
+  :root:not([data-theme=light]) .g9{--pc:#8a7866;--pi:#d0bfac}
+}
+:root[data-theme=dark] #nav{--tint:16%}
+:root[data-theme=dark] .g1{--pc:#7d848e;--pi:#b4bac3}
+:root[data-theme=dark] .g2{--pc:#9a5e6b;--pi:#d9aab4}
+:root[data-theme=dark] .g3{--pc:#a86f4f;--pi:#e3b9a0}
+:root[data-theme=dark] .g4{--pc:#56789a;--pi:#a9c0d8}
+:root[data-theme=dark] .g5{--pc:#7c8650;--pi:#c6cf9c}
+:root[data-theme=dark] .g6{--pc:#5c8a67;--pi:#a8cdb1}
+:root[data-theme=dark] .g7{--pc:#a1824a;--pi:#dcc595}
+:root[data-theme=dark] .g8{--pc:#82689a;--pi:#c8b3dc}
+:root[data-theme=dark] .g9{--pc:#8a7866;--pi:#d0bfac}
+.ng{margin-top:8px;padding:2px 0 6px;border-radius:8px;background:color-mix(in srgb,var(--pc) var(--tint),transparent);box-shadow:inset 3px 0 0 var(--pc)}
+.ng:first-child{margin-top:0}
+.ng .np{display:flex;align-items:center;gap:8px;color:var(--pi);margin:10px 10px 4px}
+.ng .np::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--pc)}
+.ng .nt .code{color:var(--pi)}
+.ng .nt:hover{background:color-mix(in srgb,var(--pc) 18%,var(--paper2))}
+.ng .nsub{border-left-color:color-mix(in srgb,var(--pc) 55%,transparent)}
+.nt{position:relative;display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:6px;color:var(--ink);line-height:1.4}
+.nt:hover{background:var(--paper2);text-decoration:none}
+.nt .code{flex:0 0 2.6em;font:12px var(--mono);color:var(--ink2)}
+.nt .tt{flex:1}
+.nc.active>.nt{background:var(--paper);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.nc.active>.nt::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--acc)}
+.nc.active>.nt .code{color:var(--acc-ink)}
+.nsub{display:none;margin:4px 0 8px 22px;border-left:1px solid var(--line2)}
+.nc.active .nsub{display:block}
+.nc.active.fold .nsub{display:none}
+.nh{display:block;color:var(--ink2);line-height:1.4;padding:4px 10px 4px 14px;font-size:13px;margin-left:-1px;border-left:2px solid transparent}
+.nh3{padding-left:26px;font-size:12.5px}
+.nh:hover{color:var(--ink);text-decoration:none}
+.nh.cur{color:var(--ink);border-left-color:var(--acc);font-weight:600}
+
+/* 纸面 */
+#main{margin-left:var(--nav-w);padding:calc(var(--top-h) + 22px) 28px 80px 12px}
+.chap{display:none;background:var(--paper);border-radius:10px;box-shadow:0 0 0 1px var(--line);max-width:1120px}
+.chap.active{display:block}
+.md{padding:0 56px}
+.md>p,.md>ul,.md>ol,.md>blockquote,.md>pre{max-width:52em}
+
+/* 章头 */
+.chead{padding:40px 56px 26px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.crumb{font-size:13.5px;color:var(--ink2);margin-bottom:10px}
+.ctl{display:flex;gap:16px;align-items:flex-start}
+.ctl .code{flex:none;font:600 15px/1 var(--mono);background:var(--ink);color:var(--paper);padding:9px 10px;border-radius:6px;margin-top:6px}
+.chead h1{margin:0;font:700 clamp(26px,3.2vw,38px)/1.18 var(--disp);letter-spacing:-.02em}
+.cdesc{margin:12px 0 0;color:var(--ink2)}
+.cmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;background:var(--paper2);color:var(--ink2);white-space:nowrap}
+.chip.file{background:none;border:1px dashed var(--line2)}
+.chip.file code{background:none;padding:0;font-size:12px}
+.chip.c-q{background:var(--q-bg);color:var(--ink)}
+.chip.c-idea{background:var(--idea-bg);color:var(--ink)}
+
+/* 正文 */
+.md h2{font:700 23px/1.35 var(--disp);letter-spacing:-.01em;margin:2.2em 0 .7em;padding-top:1em;border-top:1px solid var(--line)}
+.md>h2:first-child{border-top:0;margin-top:1em;padding-top:.4em}
+.md h3{font:700 18.5px/1.4 var(--disp);margin:1.8em 0 .5em}
+.md h4{font:700 16px/1.45 var(--disp);margin:1.5em 0 .4em}
+.md p{margin:.7em 0}
+.md ul,.md ol{padding-left:1.4em}
+.md li{margin:.25em 0}
+.md li::marker{color:var(--ink2)}
+.md strong{font-weight:700}
+blockquote{margin:1.2em 0;padding:14px 18px;border-radius:8px;background:var(--paper2);border-left:3px solid var(--line2)}
+blockquote p{margin:.3em 0}
+blockquote.bq-idea{background:var(--idea-bg);border-left-color:var(--y)}
+blockquote.bq-warn,blockquote.bq-star{background:var(--acc-soft);border-left-color:var(--acc)}
+blockquote.bq-q{background:var(--q-bg);border-left-color:var(--q)}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+del{color:var(--ink2)}
+.tw{overflow-x:auto;margin:1.2em 0;border-radius:6px}
+table{border-collapse:collapse;font-size:14px;line-height:1.6;width:100%}
+th,td{padding:9px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-weight:700;font-size:13px;color:var(--ink2);background:var(--paper2);border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody tr:hover td{background:color-mix(in srgb,var(--paper2) 60%,transparent)}
+td:first-child{font-weight:500}
+.from{margin:2.6em 0 -1em;font-size:13.5px;color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2)}
+.srcrow td:first-child,.qrow td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+
+/* 标记与链接 */
+.st{font-style:normal}
+body.hl-idea .has-idea{background:var(--idea-bg) !important}
+body.hl-q .has-q{background:var(--q-bg) !important}
+body.hl-idea.hl-q .has-idea.has-q{background:linear-gradient(90deg,var(--idea-bg),var(--q-bg)) !important}
+a.sref{font:500 .8em var(--mono);color:var(--ink2);background:var(--paper2);padding:1px 5px;border-radius:4px;white-space:nowrap}
+a.sref:hover{color:var(--paper);background:var(--acc);text-decoration:none}
+a.qref{font:600 .84em var(--mono);color:var(--acc-ink);white-space:nowrap}
+a.fref{font-weight:600}
+a.url{overflow-wrap:anywhere;font-size:.95em}
+.flash td,li.flash,p.flash,h2.flash,h3.flash,h4.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,30%{background:var(--acc-soft)}100%{background:transparent}}
+
+/* 律师意见提示 */
+.lawyer{margin:20px 56px 6px;padding:14px 18px;border-radius:8px;background:var(--lawyer-bg);border:1px solid var(--lawyer-line);font-size:14px}
+.lawyer b{display:block;font-size:14.5px}
+.lawyer>span{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.lawyer ul{margin:8px 0 0;padding-left:18px}
+.lawyer li{margin:3px 0}
+
+/* 任务清单（Markdown 的 [ ] 勾选框，勾选状态存在本机浏览器） */
+li.task{list-style:none;margin-left:-1.4em;padding-left:1.9em;text-indent:-1.9em}
+li.task input{width:17px;height:17px;accent-color:var(--acc);vertical-align:-3px;margin:0 8px 0 0;cursor:pointer}
+
+/* 首页 */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:48px 56px 34px;border-bottom:2px solid var(--ink)}
+.hero h1{margin:0 0 14px;font:700 clamp(32px,4.2vw,48px)/1.08 var(--disp);letter-spacing:-.025em}
+.lede{font-size:18px;line-height:1.6;margin:0 0 10px}
+.sub{margin:4px 0;color:var(--ink2);font-size:14.5px}
+.hero-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px}
+.btn:hover{background:var(--acc);color:#fff;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;align-content:start}
+.fig{border-top:2px solid var(--ink);padding-top:10px}
+.fig b{display:block;font:700 32px/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig b small{font-size:14px;font-weight:500;color:var(--ink2);margin-left:3px;letter-spacing:0}
+.fig span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.35}
+.fig:nth-child(n+3) b{font-size:26px}
+.figs-n{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--ink2)}
+.hsec{padding:10px 56px 26px}
+.hsec>h2{font:700 23px/1.3 var(--disp);margin:24px 0 4px}
+.hsec .from{margin:0 0 6px}
+.pcards{columns:3 250px;column-gap:14px;margin-top:14px}
+.pcard{border-radius:10px;background:var(--paper2);padding:14px 14px 10px;break-inside:avoid;margin-bottom:14px}
+.pcard h3{margin:0 0 8px;font:700 15px var(--disp)}
+.pcard a{display:flex;gap:10px;align-items:baseline;padding:5px 6px;margin:0 -6px;border-radius:6px;color:var(--ink);font-size:14px;line-height:1.4}
+.pcard a:hover{background:var(--paper);text-decoration:none}
+.pcard .code{flex:0 0 2.6em;font:12px var(--mono);color:var(--ink2)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
+.icard h2{font:700 17px var(--disp);margin:18px 0 8px;border:0;padding:0}
+.icard ul{padding-left:1.2em;font-size:14.5px}
+.icard li{margin:.4em 0}
+
+/* 上一章 / 下一章 */
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:30px 56px 40px;margin-top:40px;border-top:1px solid var(--line)}
+.pn a{display:block;padding:14px 18px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)}
+.pn a:hover{box-shadow:inset 0 0 0 2px var(--ink);text-decoration:none}
+.pn small{display:block;font-size:12.5px;color:var(--ink2)}
+.pn b{display:block;font-size:15px;line-height:1.4;margin-top:3px}
+.pn .next{text-align:right}
+
+#totop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:18px;cursor:pointer;z-index:20}
+#totop:hover{background:var(--acc)}
+
+/* 搜索结果 */
+body.searching .chap{display:none !important}
+#results{background:var(--paper);border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:26px 40px;max-width:1120px}
+#results>p{margin:0 0 10px;font-size:15px}
+#results .r{display:block;padding:12px 14px;margin:0 -14px;border-radius:8px;color:var(--ink);font-size:14.5px;line-height:1.6}
+#results .r:hover{background:var(--paper2);text-decoration:none}
+#results .rc{font-size:12.5px;color:var(--ink2);margin-bottom:2px}
+#results mark{background:var(--acc-soft);color:inherit;padding:0 2px;border-radius:2px;box-shadow:inset 0 -2px 0 var(--acc)}
+
+@media (max-width:1280px){.ver{display:none}}
+@media (max-width:1100px){
+  :root{--nav-w:260px}
+  .hero{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .tg span{padding:6px 9px}
+}
+@media (max-width:900px){
+  #navbtn{display:flex}
+  .brand{width:auto}
+  .ver,.search kbd,#printbtn{display:none}
+  #nav{transform:translateX(-100%);transition:transform .2s;z-index:25;background:var(--bg);box-shadow:4px 0 18px rgba(0,0,0,.18)}
+  body.navopen #nav{transform:none}
+  #main{margin-left:0;padding:calc(var(--top-h) + 10px) 8px 60px}
+  .md,.chead,.hsec,.hero,.pn{padding-left:18px;padding-right:18px}
+  .lawyer{margin-left:18px;margin-right:18px}
+}
+@media (max-width:600px){
+  .bt{font-size:14px}
+  .tools .tg span{font-size:12px;padding:5px 8px}
+  .top{gap:8px;padding:0 10px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pn{grid-template-columns:1fr}
+  table{font-size:13px}
+  th,td{padding:7px 6px}
+  .chead h1{font-size:24px}
+  .ctl .code{padding:6px 7px;font-size:13px}
+}
+@media (max-width:420px){
+  .tools .tg{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+
+@media print{
+  :root{--bg:#fff;--paper:#fff;--paper2:#f3f4f5;--ink:#000;--ink2:#444;--line:#ccc;color-scheme:light}
+  .top,#nav,#results,.pn,#totop{display:none !important}
+  #main{margin:0;padding:0}
+  .chap{box-shadow:none;max-width:none}
+  .md,.chead,.lawyer,.hsec,.hero{padding-left:0;padding-right:0;margin-left:0;margin-right:0}
+  body{background:#fff;font-size:10.5pt}
+  a{color:inherit}
+  .tw{overflow:visible}
+  table{font-size:9pt}
+  tr{break-inside:avoid}
+}
+@media (max-width:600px){td:first-child{min-width:5.5em}}
+
+/* 免责声明（首页顶部、每章页脚）；用 div 而不是 p，避免进入全文搜索 */
+.disc{display:flex;gap:10px;align-items:baseline;margin:0 0 18px;padding:10px 14px;border:1px solid var(--line,#ccc);border-left:3px solid var(--ink2,#666);border-radius:6px;font-size:13px;line-height:1.6;color:var(--ink2,#555);background:var(--paper2)}
+.disc b{flex:none;color:var(--ink,#222);font-weight:600}
+.disc-foot{margin:32px 0 0}
+</style></head>
+<body>
+<header class="top">
+  <button id="navbtn" class="ib" aria-label="目录"><span></span><span></span><span></span></button>
+  <a class="brand" href="#c-home"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="3" rx="1.5" class="m1"/><rect x="3" y="12.5" width="15" height="3" rx="1.5" class="m1"/><rect x="3" y="19" width="9" height="3" rx="1.5" class="m1"/><rect x="20" y="3" width="2.4" height="22" rx="1.2" class="m2"/></svg><span class="bt">美国儿童睡衣合规手册</span><span class="ver">资料库 2026-12-13</span></a>
+  <div class="search"><input id="q" type="search" placeholder="搜索全部章节" autocomplete="off"><kbd>/</kbd></div>
+  <div class="tools">
+    <label class="tg"><input type="checkbox" id="hl-idea"><span>标出 💡</span></label>
+    <label class="tg"><input type="checkbox" id="hl-q"><span>标出 ❓</span></label>
+    <button id="printbtn" class="ib txt" title="打印本章">打印本章</button>
+  </div>
+  <div id="prog"></div>
+</header>
+<nav id="nav"><div class="ng g1"><div class="np">开始</div><div class="nc" data-key="home"><a class="nt" href="#c-home" title="双击收起 / 展开小标题"><span class="code"></span><span class="tt">首页</span></a><div class="nsub"></div></div></div><div class="ng g2"><div class="np">第 1 部分 · 附录</div><div class="nc" data-key="91"><a class="nt" href="#c-91" title="双击收起 / 展开小标题"><span class="code">1.1</span><span class="tt">术语表</span></a><div class="nsub"><a class="nh nh2" href="#91-h2">1. 产品判定</a><a class="nh nh2" href="#91-h3">2. 阻燃测试</a><a class="nh nh2" href="#91-h4">3. 认证、标签</a></div></div><div class="nc" data-key="sources"><a class="nt" href="#c-sources" title="双击收起 / 展开小标题"><span class="code">1.2</span><span class="tt">来源登记表</span></a><div class="nsub"></div></div><div class="nc" data-key="90"><a class="nt" href="#c-90" title="双击收起 / 展开小标题"><span class="code">1.3</span><span class="tt">未决问题</span></a><div class="nsub"><a class="nh nh2" href="#90-h2">A. 等待补充资料</a><a class="nh nh2" href="#90-h3">B. 需要律师意见</a><a class="nh nh2" href="#90-h4">C. 第一批要核清的问题</a></div></div><div class="nc" data-key="readme"><a class="nt" href="#c-readme" title="双击收起 / 展开小标题"><span class="code">1.4</span><span class="tt">README 资料库规则</span></a><div class="nsub"><a class="nh nh2" href="#readme-h2">资料库规则（所有文件统一遵守）</a><a class="nh nh2" href="#readme-h3">来源编号前缀</a><a class="nh nh2" href="#readme-h4">章节模板</a><a class="nh nh2" href="#readme-h5">版权与保密规则</a><a class="nh nh2" href="#readme-h6">范围</a><a class="nh nh2" href="#readme-h7">读者</a><a class="nh nh2" href="#readme-h8">目录与状态</a></div></div></div></nav>
+<main id="main">
+<div id="results" hidden></div>
+<section class="chap" id="c-home" data-key="home" data-title="首页"><aside class="disc disc-top" role="note"><b>免责声明</b><div>本手册不构成法律意见。内容截至资料库日期 2026-12-13，法规会变，一切以官方原文为准；💡 标记的内容属于编者个人判断，未经律师确认。</div></aside><div class="hero"><div class="hero-t"><h1 id="home-h1">美国儿童睡衣合规手册</h1><p class="lede">美国法律红线（联邦法律法规 + 州法）；不含零售商、电商平台和品牌方自己的标准。</p><p class="sub">读者：美国品牌方采购办（质量、产品安全、法律合规），用于审核供应商提交的儿童睡衣是否合规。</p><p class="sub">资料库版本 2026-12-13　本文件生成 2026-12-13</p><div class="hero-go"><a class="btn" href="#c-readme">资料库规则</a><a class="btn ghost" href="#c-sources">来源登记表</a><a class="btn ghost" href="#c-90">未决问题</a></div></div><div class="figs"><div class="fig"><b>4<small>章</small></b><span>资料库文件</span></div><div class="fig"><b>0<small>条</small></b><span>登记来源</span></div><div class="fig"><b>1<small>处</small></b><span>✅ 已核对原文</span></div><div class="fig"><b>1<small>处</small></b><span>🟡 仅二手来源 / 未复核</span></div><div class="fig"><b>41<small>处</small></b><span>❓ 暂时查不到</span></div><div class="fig"><b>2<small>处</small></b><span>💡 推理 / 建议</span></div><p class="figs-n">✅🟡❓💡 为资料库中标记出现的次数</p></div></div><section class="hsec"><h2 id="home-parts">章节</h2><div class="pcards"><div class="pcard"><h3>第 1 部分 · 附录</h3><a href="#c-91"><span class="code">1.1</span><span>术语表</span></a><a href="#c-sources"><span class="code">1.2</span><span>来源登记表</span></a><a href="#c-90"><span class="code">1.3</span><span>未决问题</span></a><a href="#c-readme"><span class="code">1.4</span><span>README 资料库规则</span></a></div></div></section><section class="hsec info"><div class="icard"><h2 id="home0-h1">这本手册怎么来的</h2>
+<ul>
+<li>全部内容由 <code>kb/</code> 资料库的 Markdown 文件自动生成，没有另外改写。资料库更新后重新运行 <code>handbook/build_handbook.py</code> 即可。</li>
+<li>这是公开版：附录不收项目进度表；资料库里记录资料来路的工作说明（谁下载、谁提供了原文）改为中性措辞，事实、数值和来源编号不变。</li>
+<li>每章开头的“截至”日期是该章内容的核对日期。法规会变，引用前请看日期。</li>
+<li>来源编号（形如 FF-xx、CP-xx）可以点击，跳到附录的来源登记表；鼠标停在编号上会显示来源标题。</li>
+<li>待查和待律师意见的编号（如 <a class="qref" href="#q-Q-01" title="Q-01 · 儿童睡衣是否属于邻苯规则（16 CFR 1307）下的“儿童护理用品”（child care article）">Q-01</a>）可以点击，跳到附录“1.3 未决问题”。</li>
+<li>章节按阅读顺序编号。资料库文件编号保留在每章开头的文件名里，对照表在本页最后。</li>
+</ul>
+</div><div class="icard"><h2 id="home1-h1">标记说明（资料库规则原文）</h2>
+<ul>
+<li>
+<p><strong>状态标记</strong></p>
+<ul>
+<li><span class="st st-ok">✅</span> 已核对官方原文。</li>
+<li><span class="st st-y">🟡</span> 仅二手来源，或未复核原文。</li>
+<li><span class="st st-q">❓</span> 暂时查不到：写进 <a class="fref" href="#c-90"><code>90_open-questions.md</code></a>，手册里写“暂未查到”，<strong>绝不补脑</strong>。</li>
+<li><span class="st st-idea">💡</span> 推理或建议，不是法规事实。</li>
+</ul>
+</li>
+<li>
+<p><strong>来源等级</strong></p>
+<ul>
+<li><strong>A 级 = 一手法规 / 官方</strong>：eCFR、Federal Register、美国法典、CPSC 和 FTC 官网、各州立法和政府官网。</li>
+<li><strong>B 级 = 权威二手</strong>：第三方实验室、律所解读、行业协会。</li>
+<li><strong>C 级 = 新闻 / 论坛</strong>：只用于“事件发生过”或作线索，不用于法规条款本身。</li>
+</ul>
+</li>
+</ul>
+</div><div class="icard"><h2 id="home2-h1">怎么用</h2>
+<ul>
+<li><strong>查某个问题</strong>：用顶部搜索框，搜全部章节。</li>
+<li><strong>核对来源</strong>：点来源编号看登记表里的官方链接、条款号和原句摘录，以官方原文为准。</li>
+<li><strong>区分事实和判断</strong>：顶部“标出 <span class="st st-idea">💡</span>”会把含 <span class="st st-idea">💡</span>（推理 / 建议，非法规事实）的段落和表格行标黄；“标出 <span class="st st-q">❓</span>”标出尚未查清的内容。</li>
+<li><strong>看还没查清的问题</strong>：附录“1.3 未决问题”。</li>
+</ul>
+</div></section><section class="hsec"><h2 id="home-kbmap">章节编号对照</h2><p class="from">左列是手册里的阅读编号，中列是 kb 资料库的文件名（内部引用、表格“涉及”列用的是文件编号）。</p><div class="tw"><table><thead><tr><th>阅读编号</th><th>资料库文件</th><th>章名</th></tr></thead><tbody><tr><td>1.1</td><td><code>91_glossary.md</code></td><td><a class="fref" href="#c-91">术语表</a></td></tr><tr><td>1.2</td><td><code>sources.md</code></td><td><a class="fref" href="#c-sources">来源登记表</a></td></tr><tr><td>1.3</td><td><code>90_open-questions.md</code></td><td><a class="fref" href="#c-90">未决问题</a></td></tr><tr><td>1.4</td><td><code>README.md</code></td><td><a class="fref" href="#c-readme">README 资料库规则</a></td></tr></tbody></table></div></section><nav class="pn"><span></span><a class="next" href="#c-91"><small>下一章</small><b>1.1 术语表</b></a></nav></section>
+<section class="chap" id="c-91" data-key="91" data-title="1.1 术语表"><header class="chead"><div class="crumb">第 1 部分 · 附录</div><div class="ctl"><span class=code>1.1</span><h1 id="91-h1">术语表</h1></div><div class="cmeta"><span class="chip">截至 2026-12-13</span><span class="chip c-q" title="未查到：本章出现 35 处">❓ 35</span><span class="chip file"><code>kb/91_glossary.md</code></span></div></header><div class="md"><p>截至：2026-12-13<br />
+用途：查资料库中出现的术语。<strong>这是辅助工具，不是法规</strong>：每条释义只概括资料库已核对的内容，依据以“出处”列所指章节和来源编号为准；不在本表新增事实。</p>
+<p>地基阶段只列词条。“英文原词”是检索用的候选词，是否就是法规原文用语、出自哪一条，第一批核对原文后再填；定义和出处在那之前都标 <span class="st st-q">❓</span>（见 <a class="qref" href="#q-Q-03" title="Q-03 · 术语表各词条的定义和出处">Q-03</a>）。</p>
+<h2 id="91-h2">1. 产品判定</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文原词</th>
+<th>定义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>儿童睡衣</td>
+<td>children's sleepwear</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>居家服</td>
+<td>loungewear</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>日常服</td>
+<td>daywear</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>婴儿服</td>
+<td>infant garment</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>紧身服</td>
+<td>tight-fitting garment</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>浴袍</td>
+<td>robe</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>儿童产品</td>
+<td>children's product</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>儿童护理用品</td>
+<td>child care article</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="91-h3">2. 阻燃测试</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文原词</th>
+<th>定义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>炭化长度</td>
+<td>char length</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>阻燃剂</td>
+<td>flame retardant</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>生产单元</td>
+<td>production unit</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="91-h4">3. 认证、标签</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文原词</th>
+<th>定义</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追踪标签</td>
+<td>tracking label</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>儿童产品证书</td>
+<td>Children's Product Certificate（CPC）</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>第三方测试</td>
+<td>third party testing</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>纤维成分</td>
+<td>fiber content</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>护理标签</td>
+<td>care label</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+<tr>
+<td>抽绳</td>
+<td>drawstring</td>
+<td><span class="st st-q">❓</span></td>
+<td><span class="st st-q">❓</span></td>
+</tr>
+</tbody>
+</table></div>
+</div><!--/md--><nav class="pn"><a class="prev" href="#c-home"><small>上一章</small><b>首页</b></a><a class="next" href="#c-sources"><small>下一章</small><b>1.2 来源登记表</b></a></nav><aside class="disc disc-foot" role="note"><b>免责声明</b><div>本手册不构成法律意见。内容截至资料库日期 2026-12-13，法规会变，一切以官方原文为准；💡 标记的内容属于编者个人判断，未经律师确认。</div></aside></section>
+<section class="chap" id="c-sources" data-key="sources" data-title="1.2 来源登记表"><header class="chead"><div class="crumb">第 1 部分 · 附录</div><div class="ctl"><span class=code>1.2</span><h1 id="sources-h1">来源登记表</h1></div><div class="cmeta"><span class="chip">截至 2026-12-13</span><span class="chip file"><code>kb/sources.md</code></span></div></header><div class="md"><p>截至：2026-12-13<br />
+规则见 <a class="fref" href="#c-readme"><code>README.md</code></a>。所有来源只登记在这一张表里，编号按主题加前缀（前缀表见 <a class="fref" href="#c-readme"><code>README.md</code></a>）。</p>
+<p>各列写法：</p>
+<ul>
+<li><strong>等级</strong>：A / B / C，见 <a class="fref" href="#c-readme"><code>README.md</code></a> 规则 2。</li>
+<li><strong>链接</strong>：官方页面链接。原件（PDF 等）不入库，读者按链接核对。</li>
+<li><strong>访问日期</strong>：YYYY-MM-DD。</li>
+<li><strong>条款号</strong>：写到节和款（格式如“16 CFR ____.__(a)”）；标准写条款号，不写页码。</li>
+<li><strong>原句摘录</strong>：联邦法规、联邦公报、CPSC 和 FTC 指南摘英文原句；州法只摘与条款相关的句子；标准不摘原文（这一栏写“标准，不摘原文”）。原句里的竖线写成 <code>\|</code>，以免拆坏表格。</li>
+<li><strong>备注</strong>：未使用的条目写“编号 未使用”，否则校验脚本会报错。</li>
+</ul>
+<p>地基阶段尚无登记条目，第一批开始登记。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>等级</th>
+<th>标题</th>
+<th>链接</th>
+<th>访问日期</th>
+<th>条款号</th>
+<th>原句摘录</th>
+<th>备注</th>
+</tr>
+</thead>
+</table></div>
+</div><!--/md--><nav class="pn"><a class="prev" href="#c-91"><small>上一章</small><b>1.1 术语表</b></a><a class="next" href="#c-90"><small>下一章</small><b>1.3 未决问题</b></a></nav><aside class="disc disc-foot" role="note"><b>免责声明</b><div>本手册不构成法律意见。内容截至资料库日期 2026-12-13，法规会变，一切以官方原文为准；💡 标记的内容属于编者个人判断，未经律师确认。</div></aside></section>
+<section class="chap" id="c-90" data-key="90" data-title="1.3 未决问题"><header class="chead"><div class="crumb">第 1 部分 · 附录</div><div class="ctl"><span class=code>1.3</span><h1 id="90-h1">待查问题</h1></div><div class="cmeta"><span class="chip">截至 2026-12-13</span><span class="chip c-q" title="未查到：本章出现 4 处">❓ 4</span><span class="chip c-idea" title="推理 / 建议：本章出现 1 处">💡 1</span><span class="chip file"><code>kb/90_open-questions.md</code></span></div></header><div class="md"><p>截至：2026-12-13</p>
+<blockquote>
+<p>规则：查到了就把答案写进对应章节（带来源编号），在这里标 <span class="st st-done">✔</span> 和日期；查不到就保持 <span class="st st-q">❓</span>，<strong>手册里写“暂未查到”，不猜</strong>。<br />
+编号：<code>Q-xx</code> 待查问题，<code>L-xx</code> 需要律师意见，<code>D-xx</code> 需要决定，<code>U-xx</code> 等待补充资料。“涉及”列写资料库文件编号。</p>
+</blockquote>
+<h2 id="90-h2">A. 等待补充资料</h2>
+<p>暂无。网站拦截自动访问、需要人工下载的资料记在这里。</p>
+<h2 id="90-h3">B. 需要律师意见</h2>
+<p>暂无。资料库里的 <span class="st st-idea">💡</span> 判断如果要作为审核标准，先列在这里，请律师确认后再用。</p>
+<h2 id="90-h4">C. 第一批要核清的问题</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>要查的官方原文</th>
+<th>状态</th>
+<th>涉及</th>
+</tr>
+</thead>
+<tbody>
+<tr id="q-Q-01" class="qrow">
+<td><a class="qref" href="#q-Q-01" title="Q-01 · 儿童睡衣是否属于邻苯规则（16 CFR 1307）下的“儿童护理用品”（child care article）">Q-01</a></td>
+<td>儿童睡衣是否属于邻苯规则（16 CFR 1307）下的“儿童护理用品”（child care article）</td>
+<td>16 CFR 1307 的定义条款；CPSC 对这一用语的官方解释</td>
+<td><span class="st st-q">❓</span> 未开始</td>
+<td>第一批</td>
+</tr>
+<tr id="q-Q-02" class="qrow">
+<td><a class="qref" href="#q-Q-02" title="Q-02 · 16 CFR 1120 的抽绳规则是否管睡衣和浴袍">Q-02</a></td>
+<td>16 CFR 1120 的抽绳规则是否管睡衣和浴袍</td>
+<td>16 CFR 1120 正文；发布该规则的联邦公报序言；CPSC 相关指南</td>
+<td><span class="st st-q">❓</span> 未开始</td>
+<td>第一批</td>
+</tr>
+<tr id="q-Q-03" class="qrow">
+<td><a class="qref" href="#q-Q-03" title="Q-03 · 术语表各词条的定义和出处">Q-03</a></td>
+<td>术语表各词条的定义和出处</td>
+<td>第一批各章核对的法规原文</td>
+<td><span class="st st-q">❓</span> 第一批核对后填写</td>
+<td>91</td>
+</tr>
+</tbody>
+</table></div>
+</div><!--/md--><nav class="pn"><a class="prev" href="#c-sources"><small>上一章</small><b>1.2 来源登记表</b></a><a class="next" href="#c-readme"><small>下一章</small><b>1.4 README 资料库规则</b></a></nav><aside class="disc disc-foot" role="note"><b>免责声明</b><div>本手册不构成法律意见。内容截至资料库日期 2026-12-13，法规会变，一切以官方原文为准；💡 标记的内容属于编者个人判断，未经律师确认。</div></aside></section>
+<section class="chap" id="c-readme" data-key="readme" data-title="1.4 README 资料库规则"><header class="chead"><div class="crumb">第 1 部分 · 附录</div><div class="ctl"><span class=code>1.4</span><h1 id="readme-h1">README 资料库规则</h1></div><div class="cmeta"><span class="chip">截至 2026-12-13</span><span class="chip c-ok" title="已核原文：本章出现 1 处">✅ 1</span><span class="chip c-y" title="二手：本章出现 1 处">🟡 1</span><span class="chip c-q" title="未查到：本章出现 2 处">❓ 2</span><span class="chip c-idea" title="推理 / 建议：本章出现 1 处">💡 1</span><span class="chip file"><code>kb/README.md</code></span></div></header><div class="md"><p>截至：2026-12-13<br />
+用途：为《美国儿童睡衣合规手册》（<code>handbook/index.html</code>）提供可追溯的事实底座。资料库是唯一内容来源，手册由 <code>handbook/build_handbook.py</code> 从这里生成，不手改。</p>
+<h2 id="readme-h2">资料库规则（所有文件统一遵守）</h2>
+<ol>
+<li><strong>每条事实都要有来源编号</strong>（如 <code>FF-xx</code>、<code>CP-xx</code>），对应 <a class="fref" href="#c-sources"><code>sources.md</code></a> 来源登记表中的一行。所有来源只登记在 <a class="fref" href="#c-sources"><code>sources.md</code></a> 一张表里，章节末尾不另建来源表。登记行写明等级、标题、官方链接、访问日期、条款号和原句摘录。</li>
+<li><strong>来源等级</strong>
+<ul>
+<li><strong>A 级 = 一手法规 / 官方</strong>：eCFR、Federal Register、美国法典、CPSC 和 FTC 官网、各州立法和政府官网。</li>
+<li><strong>B 级 = 权威二手</strong>：第三方实验室、律所解读、行业协会。</li>
+<li><strong>C 级 = 新闻 / 论坛</strong>：只用于“事件发生过”或作线索，不用于法规条款本身。</li>
+</ul>
+</li>
+<li><strong>状态标记</strong>
+<ul>
+<li><span class="st st-ok">✅</span> 已核对官方原文。</li>
+<li><span class="st st-y">🟡</span> 仅二手来源，或未复核原文。</li>
+<li><span class="st st-q">❓</span> 暂时查不到：写进 <a class="fref" href="#c-90"><code>90_open-questions.md</code></a>，手册里写“暂未查到”，<strong>绝不补脑</strong>。</li>
+<li><span class="st st-idea">💡</span> 推理或建议，不是法规事实。</li>
+</ul>
+</li>
+<li><strong>原句和解读分开写</strong>：联邦法规原文保留英文原句（美国联邦政府文本属公有领域），用引用块或表格单列；中文解读另起一段，不混在原句里。</li>
+<li><strong>每个文件写“截至”日期</strong>：法规会变，文件开头写“截至：YYYY-MM-DD”，表示内容核对到哪一天。</li>
+<li><strong>标准只写条款号、数值和自己的话</strong>：ASTM、AATCC、ISO 等标准不复制原文，不写页码。</li>
+<li><strong>实验室报告只放要点</strong>：去掉报告号和公司名后整理的要点，不放报告原件或截图。</li>
+<li><strong>原件不入库</strong>：下载的法规、标准、报告原件（PDF、Excel、Word、PPT、压缩包等）不放进仓库。来源表只写官方链接，读者按链接核对。</li>
+<li><strong>事实只来自官方原文</strong>：不凭记忆写；查不到就标 <span class="st st-q">❓</span>。</li>
+</ol>
+<h2 id="readme-h3">来源编号前缀</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>主题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FF-xx</code></td>
+<td>阻燃（易燃性）：16 CFR 1610、1615、1616，相关联邦公报和 CPSC 指南</td>
+</tr>
+<tr>
+<td><code>CP-xx</code></td>
+<td>CPSC / CPSIA：铅、邻苯、追踪标签、第三方测试、CPC，及 CPSC 其他儿童产品规则</td>
+</tr>
+<tr>
+<td><code>FT-xx</code></td>
+<td>FTC：纺织品纤维成分标签（16 CFR 303）、护理标签（16 CFR 423）等</td>
+</tr>
+<tr>
+<td><code>ST-xx</code></td>
+<td>州法：Prop 65、儿童产品化学品申报、纺织品 PFAS、阻燃剂禁令等</td>
+</tr>
+<tr>
+<td><code>RC-xx</code></td>
+<td>召回和上市后报告</td>
+</tr>
+<tr>
+<td><code>CO-xx</code></td>
+<td>原产国标识</td>
+</tr>
+<tr>
+<td><code>FL-xx</code></td>
+<td>强迫劳动进口禁令与 UFLPA</td>
+</tr>
+</tbody>
+</table></div>
+<p>编号是前缀加两位或三位数字（如 <code>FF-xx</code> 写成 FF 加 01、02…）。加新前缀要同时改 <code>scripts/kb_rules.py</code> 和本表。</p>
+<p><a class="fref" href="#c-90"><code>90_open-questions.md</code></a> 的事项编号不是来源：<code>Q-xx</code> 待查问题，<code>L-xx</code> 需要律师意见，<code>D-xx</code> 需要决定，<code>U-xx</code> 等待补充资料。</p>
+<h2 id="readme-h4">章节模板</h2>
+<p>法规章节的二级标题按这个顺序：一页结论 → 适用范围 → 要求 → 对审核的含义 → 待查 → 来源（本章引用的来源编号清单，登记在 <a class="fref" href="#c-sources"><code>sources.md</code></a>）。构建脚本会检查顺序。附录和工具类章节（供应商文件审核清单、标签总表）不套模板。</p>
+<h2 id="readme-h5">版权与保密规则</h2>
+<p>以下 6 条是项目负责人定的规则，原样照录：</p>
+<ol>
+<li>联邦法规（16 CFR 1615/1616、1610、1500、1303、1307、1110、1120、303、423 等）、联邦公报、CPSC 和 FTC 指南可以原文引用。仓库里存链接、来源登记和原句摘录，PDF 不入库。</li>
+<li>州法和州政府文件：只放链接、条款号和摘录，不整份转存。</li>
+<li>ASTM、AATCC、ISO 等标准有版权：只写条款号、数值和我们自己的话，原文 PDF 不进任何仓库。</li>
+<li>实验室报告和检测机构通讯：只放去掉报告号和公司名后整理的要点。</li>
+<li>Target 内部资料（包括工厂评估问卷）不用、不上传，哪个仓库都不放。</li>
+<li>所有事实以官方原文为准，不凭记忆写。</li>
+</ol>
+<p><code>scripts/validate_kb.py</code> 会查报告号样式的字符串和零售商名称；零售商名称只允许出现在本节这样的规则原文里。</p>
+<h2 id="readme-h6">范围</h2>
+<p>只覆盖美国法律红线：联邦法律法规和州法。零售商、电商平台和品牌方自己的标准在法律红线之上，各家不同，不纳入。</p>
+<h2 id="readme-h7">读者</h2>
+<p>美国品牌方采购办（质量、产品安全、法律合规人员），用于审核供应商提交的儿童睡衣及相关产品的合规文件。</p>
+<h2 id="readme-h8">目录与状态</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="fref" href="#c-readme"><code>README.md</code></a></td>
+<td>本文件：资料库规则</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td><code>00_project-status.md</code></td>
+<td>项目进度表（四步）；只收进内部版手册，公开版不收</td>
+<td>2026-12-13</td>
+</tr>
+<tr>
+<td><a class="fref" href="#c-sources"><code>sources.md</code></a></td>
+<td>来源登记表（唯一一张）</td>
+<td>地基：尚无条目</td>
+</tr>
+<tr>
+<td><a class="fref" href="#c-90"><code>90_open-questions.md</code></a></td>
+<td>待查问题、待律师意见、待决定事项</td>
+<td>地基：第一批要核清的问题已列入</td>
+</tr>
+<tr>
+<td><a class="fref" href="#c-91"><code>91_glossary.md</code></a></td>
+<td>术语表</td>
+<td>地基：只列词条，定义待第一批核对原文后填写</td>
+</tr>
+</tbody>
+</table></div>
+</div><!--/md--><nav class="pn"><a class="prev" href="#c-90"><small>上一章</small><b>1.3 未决问题</b></a></nav><aside class="disc disc-foot" role="note"><b>免责声明</b><div>本手册不构成法律意见。内容截至资料库日期 2026-12-13，法规会变，一切以官方原文为准；💡 标记的内容属于编者个人判断，未经律师确认。</div></aside></section>
+</main>
+<button id="totop" aria-label="回到顶部" hidden>↑</button>
+<script>(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // 与玩具手册同在 sappororonin.github.io 域名下，localStorage 共用，所以键名必须不同
+  var KEY = 'sleepkb-tasks-v1', UIKEY = 'sleepkb-ui-v1';
+  var S = load(KEY);
+  var UI = load(UIKEY);
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function save() { store(KEY, S); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function txt(e) { return e.textContent.replace(/\s+/g, ' ').trim(); }
+
+  // ---------- 标出 💡 / ❓ 所在的段落、列表项、表格行
+  var BLK = 'tr,li,p,blockquote,h1,h2,h3,h4,pre';
+  $$('.st-idea').forEach(function (e) { var b = e.closest(BLK); if (b) b.classList.add('has-idea'); });
+  $$('.st-q').forEach(function (e) { var b = e.closest(BLK); if (b) b.classList.add('has-q'); });
+  [['hl-idea', '#hl-idea'], ['hl-q', '#hl-q']].forEach(function (p) {
+    var cb = $(p[1]);
+    cb.checked = !!UI[p[0]];
+    document.body.classList.toggle(p[0], cb.checked);
+    cb.addEventListener('change', function () {
+      UI[p[0]] = cb.checked; store(UIKEY, UI);
+      document.body.classList.toggle(p[0], cb.checked);
+    });
+  });
+
+  // ---------- 章节切换
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1)) || 'c-home';
+    var el = document.getElementById(h) || document.getElementById('c-home');
+    var chap = el.classList.contains('chap') ? el : el.closest('.chap');
+    if (!chap) { chap = document.getElementById('c-home'); el = chap; }
+    hideResults();
+    $$('.chap.active').forEach(function (c) { if (c !== chap) c.classList.remove('active'); });
+    chap.classList.add('active');
+    $$('.nc').forEach(function (n) {
+      var on = n.dataset.key === chap.dataset.key;
+      n.classList.toggle('active', on);
+      if (!on) n.classList.remove('fold');
+    });
+    var nc = $('.nc.active > .nt'); if (nc) nc.scrollIntoView({ block: 'nearest' });
+    if (el === chap) { window.scrollTo(0, 0); }
+    else {
+      el.scrollIntoView({ block: 'start' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    }
+    document.title = chap.dataset.title + ' · 美国儿童睡衣合规手册';
+    document.body.classList.remove('navopen');
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) { ev.preventDefault(); route(); }
+  });
+  $('#navbtn').addEventListener('click', function () { document.body.classList.toggle('navopen'); });
+
+  // ---------- 左侧导航：双击章节大标题，收起 / 展开它下面的小标题
+  var navEl = $('#nav');
+  navEl.addEventListener('mousedown', function (ev) { if (ev.detail > 1 && ev.target.closest('.nt')) ev.preventDefault(); });
+  navEl.addEventListener('dblclick', function (ev) {
+    var t = ev.target.closest('.nt'); if (!t) return;
+    ev.preventDefault();
+    if (window.getSelection) getSelection().removeAllRanges();
+    t.parentNode.classList.toggle('fold');
+  });
+  $('#printbtn').addEventListener('click', function () { window.print(); });
+
+  // ---------- 搜索
+  var IDX = null, results = $('#results'), qbox = $('#q'), timer = null;
+  function ownText(e) {
+    if (e.tagName === 'LI' && e.querySelector('ul,ol')) {
+      var c = e.cloneNode(true); $$('ul,ol', c).forEach(function (x) { x.remove(); }); return txt(c);
+    }
+    return txt(e);
+  }
+  function buildIdx() {
+    IDX = [];
+    $$('.chap').forEach(function (c) {
+      $$('h1,h2,h3,h4,p,li,tr,pre', c).forEach(function (e) {
+        if (e.tagName === 'LI' && $$(':scope > p', e).length) return;
+                var t = ownText(e);
+        if (t) IDX.push({ e: e, c: c, t: t, low: t.toLowerCase() });
+      });
+    });
+  }
+  function hideResults() { results.hidden = true; document.body.classList.remove('searching'); }
+  var n = 0;
+  function doSearch() {
+    var q = qbox.value.trim().toLowerCase();
+    if (q.length < 2) { hideResults(); return; }
+    if (!IDX) buildIdx();
+    var terms = q.split(/\s+/).filter(Boolean);
+    var hits = IDX.filter(function (x) { return terms.every(function (t) { return x.low.indexOf(t) >= 0; }); });
+    var shown = hits.slice(0, 200);
+    var re = new RegExp('(' + terms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    var h = '<p><b>“' + esc(qbox.value.trim()) + '”：找到 ' + hits.length + ' 处</b>' + (hits.length > 200 ? '（只显示前 200 处，可加关键词缩小范围）' : '') + '　<a href="#" id="closeres">关闭</a></p>';
+    shown.forEach(function (x) {
+      if (!x.e.id) x.e.id = 'sx' + (++n);
+      var i = x.low.indexOf(terms[0]);
+      var s = Math.max(0, i - 50), snip = (s > 0 ? '…' : '') + x.t.slice(s, s + 180) + (x.t.length > s + 180 ? '…' : '');
+      h += '<a class="r" href="#' + x.e.id + '"><div class="rc">' + esc(x.c.dataset.title) + '</div><div>' + esc(snip).replace(re, '<mark>$1</mark>') + '</div></a>';
+    });
+    results.innerHTML = h;
+    results.hidden = false;
+    document.body.classList.add('searching');
+    window.scrollTo(0, 0);
+    $('#closeres').addEventListener('click', function (ev) { ev.preventDefault(); qbox.value = ''; hideResults(); });
+  }
+  qbox.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(doSearch, 200); });
+  qbox.addEventListener('focus', function () { if (qbox.value.trim().length >= 2) doSearch(); });
+  qbox.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { qbox.value = ''; hideResults(); } });
+
+  // ---------- 任务清单（所有章节）：勾选状态只存在本机浏览器
+  S.tasks = S.tasks || {};
+  $$('input.tk').forEach(function (cb) {
+    var li = cb.closest('li'), chap = cb.closest('.chap');
+    var k = chap.dataset.key + '|' + ownText(li).slice(0, 80);
+    cb.dataset.k = k;
+    if (k in S.tasks) cb.checked = S.tasks[k];
+    cb.addEventListener('change', function () { S.tasks[k] = cb.checked; save(); });
+  });
+
+  // ---------- 引用块按首个标记着色
+  $$('blockquote').forEach(function (b) {
+    var s = $('.st', b); if (!s) return;
+    var first = b.textContent.trim().slice(0, 3);
+    if (first.indexOf(s.textContent) < 0) return;
+    var m = { 'st-idea': 'bq-idea', 'st-warn': 'bq-warn', 'st-star': 'bq-star', 'st-q': 'bq-q' };
+    for (var k in m) if (s.classList.contains(k)) b.classList.add(m[k]);
+  });
+
+  // ---------- 阅读进度、当前小节、回到顶部
+  var prog = $('#prog'), totop = $('#totop'), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+    totop.hidden = scrollY < 900;
+    var chap = $('.chap.active'); if (!chap || document.body.classList.contains('searching')) return;
+    var nc = $('.nc.active'); if (!nc) return;
+    var links = $$('.nh', nc), cur = null;
+    for (var i = 0; i < links.length; i++) {
+      var t = document.getElementById(links[i].getAttribute('href').slice(1));
+      if (t && t.getBoundingClientRect().top < 150) cur = links[i]; else if (t) break;
+    }
+    links.forEach(function (l) { l.classList.toggle('cur', l === cur); });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  totop.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+  addEventListener('keydown', function (ev) {
+    if (ev.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); qbox.focus(); qbox.select(); }
+  });
+  addEventListener('hashchange', function () { setTimeout(onScroll, 50); });
+
+  route();
+  onScroll();
+})();
+</script>
+</body></html>

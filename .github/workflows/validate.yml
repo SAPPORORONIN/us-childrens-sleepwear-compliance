@@ -1,0 +1,24 @@
+# 只做检查：校验资料库 + 试构建手册。不部署、不改仓库设置、不提交任何文件。
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: 安装依赖
+        run: python -m pip install -r requirements.txt
+      - name: 校验资料库
+        run: python scripts/validate_kb.py
+      - name: 试构建手册（检查 HTML 是否与资料库一致，忽略生成日期）
+        run: python handbook/build_handbook.py --check

@@ -1,0 +1,21 @@
+# 下载来的源文件不进公开仓库（只放自写的 Markdown、代码、构建产物和站点文件）
+*.pdf
+*.PDF
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.zip
+*.rar
+*.7z
+
+# 本地缓存与编辑器、Claude 本机配置
+__pycache__/
+*.pyc
+.claude/
+.DS_Store
+Thumbs.db
