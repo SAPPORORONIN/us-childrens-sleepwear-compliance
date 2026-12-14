@@ -73,7 +73,6 @@ GEN_DATE = re.compile(r"本文件生成 \d{4}-\d{2}-\d{2}")
 # ---------------------------------------------------------------- 章节编排
 # (部分名, [(key, 文件名)])；key 用于锚点和“NN 文件”“NN §”引用。
 # 各部分依次编为第 1、2… 部分，章编号“部分.序号”（如 2.1）由脚本按此处顺序生成；资料库文件编号不变。
-# 第二批（州法、召回、原产国、UFLPA）的章节写好后在“附录”前加部分。
 PARTS = [
     ("产品判定", [("10", "10_sleepwear-determination.md")]),
     ("阻燃", [("20", "20_flammability-testing.md"),
@@ -81,6 +80,13 @@ PARTS = [
     ("CPSC 儿童产品要求", [("30", "30_cpsia.md"),
                        ("31", "31_phthalates-drawstrings.md")]),
     ("FTC 标签", [("40", "40_ftc-labeling.md")]),
+    ("州法", [("50", "50_prop65.md"),
+            ("51", "51_childrens-chemical-reporting.md"),
+            ("52", "52_textile-pfas.md"),
+            ("53", "53_flame-retardant-bans.md")]),
+    ("召回", [("60", "60_recalls-reporting.md")]),
+    ("进口", [("70", "70_country-of-origin.md"),
+            ("80", "80_uflpa.md")]),
     ("附录", [("91", "91_glossary.md"),
             ("sources", "sources.md"),
             ("90", "90_open-questions.md"),

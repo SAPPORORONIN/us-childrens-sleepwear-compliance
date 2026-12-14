@@ -75,6 +75,13 @@
 | `30_cpsia.md` | CPSIA：铅、追踪标签、第三方测试、儿童产品证书 | 2026-12-13 |
 | `31_phthalates-drawstrings.md` | 邻苯和抽绳：Q-01、Q-02 | 2026-12-13 |
 | `40_ftc-labeling.md` | FTC 纤维成分和护理标签 | 2026-12-13 |
-| `sources.md` | 来源登记表（唯一一张） | 第一批 38 条 |
+| `50_prop65.md` | 加州 65 号提案 | 2026-12-13 |
+| `51_childrens-chemical-reporting.md` | 州儿童产品化学品申报（华盛顿、俄勒冈、佛蒙特） | 2026-12-13 |
+| `52_textile-pfas.md` | 纺织品和儿童用品中的 PFAS 州法（纽约、缅因、明尼苏达） | 2026-12-13 |
+| `53_flame-retardant-bans.md` | 州阻燃剂禁令（华盛顿、明尼苏达） | 2026-12-13 |
+| `60_recalls-reporting.md` | 召回和向 CPSC 报告 | 2026-12-13 |
+| `70_country-of-origin.md` | 原产国：海关标记和纺织品原产地规则 | 2026-12-13 |
+| `80_uflpa.md` | 强迫劳动进口禁令和 UFLPA | 2026-12-13 |
+| `sources.md` | 来源登记表（唯一一张） | 第一批 38 条，第二批 28 条 |
 | `90_open-questions.md` | 待查问题、待律师意见、待决定事项 | 2026-12-13 |
-| `91_glossary.md` | 术语表 | 第一批已填定义 |
+| `91_glossary.md` | 术语表 | 第一批已填定义，第二批新增词条 |
