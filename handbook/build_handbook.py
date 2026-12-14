@@ -87,6 +87,8 @@ PARTS = [
     ("召回", [("60", "60_recalls-reporting.md")]),
     ("进口", [("70", "70_country-of-origin.md"),
             ("80", "80_uflpa.md")]),
+    ("审核工具", [("82", "82_supplier-document-checklist.md"),
+                ("83", "83_label-master-table.md")]),
     ("附录", [("91", "91_glossary.md"),
             ("sources", "sources.md"),
             ("90", "90_open-questions.md"),
@@ -652,7 +654,7 @@ def main():
     # 统一章节模板：一页结论 → 适用范围 → 要求 → 对审核的含义 → 待查 → 来源
     # 附录不套模板；以后的工具类章节（供应商文件审核清单、标签总表）加进 TPL_SKIP。
     TPL = ["一页结论", "适用范围", "要求", "对审核的含义", "待查", "来源"]
-    TPL_SKIP = {"91", "sources", "90", "00", "readme"}
+    TPL_SKIP = {"91", "sources", "90", "00", "readme", "82", "83"}
     bad = []
     for k in [k for _p, items in PARTS for k, _f in items if k not in TPL_SKIP]:
         h2 = re.findall(r"^## (.+)$", texts[k], re.M)
