@@ -111,7 +111,12 @@
 
 ### 5. 所有儿童睡衣都要有的阻燃相关标签
 
-- ✅ **防止阻燃性降低的护理说明**：用会降低阻燃性的处理会受损的，须带永久、醒目的护理说明；护理说明印在标签背面的，正面须标“CARE INSTRUCTIONS ON REVERSE”（FF-05、FF-06、FF-12）。
+> **16 CFR 1615.5(a)**："All items of children's sleepwear shall be labeled with precautionary instructions" "to protect the items from agents or treatments which are known to cause deterioration of their flame resistance."（FF-05；1616.6(a) 同句写 "significant deterioration"，FF-12）
+> **16 CFR 1615.31(b)(1)**："Where any agent or treatment is known to cause deterioration of flame resistance or otherwise enhances" "the flammability characteristics of an item, such item shall be prominently, permanently, conspicuously," "and legibly labeled with precautionary care and treatment instructions"（FF-06；1616.31(b)(1) 同类条款，FF-12）
+
+- ✅ **防止阻燃性降低的护理说明**：所有儿童睡衣都要带，内容是保护衣服不受已知会降低阻燃性的洗涤剂或处理影响（1616 写“显著降低”），标签要永久（1615.5(a)、1616.6(a)，FF-05、FF-12）。
+- ✅ 规章对这类说明另有放法要求：要醒目、永久、显眼、清楚；零售包装挡住标签的，包装上也要有；可以印在永久标签背面，正面标“CARE INSTRUCTIONS ON REVERSE”（1616 为 “Care Instructions On Reverse”）或同义说法；标签无法翻看的，包装或吊牌上也要有（1615.31(b)(1)、1616.31(b)(1)，FF-06、FF-12）。
+- 💡 规章 (b)(1) 用“已知有会降低阻燃性的洗涤剂或处理时”起句，标准 1615.5(a)、1616.6(a) 写的是“所有儿童睡衣”。两处条文都没有写可以因为“没有已知会降低阻燃性的处理”而省略，审核按“所有儿童睡衣都要有”执行；供应商主张不需要的，要书面依据并升级。
 - ✅ **使用前先洗**：首测是在洗一次后做的，须标注使用前先洗（FF-05、FF-06）。
 - ✅ **生产单元标识**：每件须带能识别其生产单元的标识，可用“GPU”“FPU”字样；标签最小 1.3 × 1.9 cm（0.5 × 0.75 英寸），也可直接印在衣服上；在预期使用期内清晰可辨。直接印在衣服上的，要与其他信息在各个方向上相距至少 2.54 cm（1 英寸）；缝制标签不受这条间距限制，只要满足最小尺寸（FF-06）。
 - ✅ GPU 标识可以放在印有其他信息的标签上，但要与其他内容分开排列（FF-07）。
