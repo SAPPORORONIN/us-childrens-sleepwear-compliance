@@ -76,9 +76,11 @@ GEN_DATE = re.compile(r"本文件生成 \d{4}-\d{2}-\d{2}")
 PARTS = [
     ("产品判定", [("10", "10_sleepwear-determination.md")]),
     ("阻燃", [("20", "20_flammability-testing.md"),
-            ("21", "21_tight-fitting-labeling.md")]),
+            ("21", "21_tight-fitting-labeling.md"),
+            ("22", "22_general-apparel-flammability-guaranty.md")]),
     ("CPSC 儿童产品要求", [("30", "30_cpsia.md"),
-                       ("31", "31_phthalates-drawstrings.md")]),
+                       ("31", "31_phthalates-drawstrings.md"),
+                       ("32", "32_testing-frequency-matrix.md")]),
     ("FTC 标签", [("40", "40_ftc-labeling.md")]),
     ("州法", [("50", "50_prop65.md"),
             ("51", "51_childrens-chemical-reporting.md"),
