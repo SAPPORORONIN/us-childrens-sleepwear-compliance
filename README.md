@@ -2,7 +2,7 @@
 
 这是一个美国儿童睡衣合规资料库，以及由它生成的单文件 HTML 手册。
 
-- 在线手册：https://sappororonin.github.io/us-childrens-sleepwear-compliance/ （开通 GitHub Pages 后可用；第一次看先读手册首页的“从哪里开始”）
+- 在线手册：https://sappororonin.github.io/us-childrens-sleepwear-compliance/ （GitHub Pages 已于 2026-12-19 开启，从 `main` 分支根目录发布，每次合进 `main` 自动重新部署；第一次看先读手册首页的“从哪里开始”）
 - 资料库（唯一内容来源）：[`kb/`](kb/)
 - 手册成品（构建产物）：[`handbook/index.html`](handbook/index.html)
 
