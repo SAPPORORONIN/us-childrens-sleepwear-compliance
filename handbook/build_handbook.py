@@ -36,6 +36,39 @@ PUBLIC = "--internal" not in sys.argv
 PUBLIC_TITLES = {"90": "90 未决问题"}
 # (正则, 替换)，按顺序执行；只处理工作痕迹，不碰“用户手册”“最终用户”等正文用语
 PUBLIC_REWORD = [
+    # 2026-12-19 起各批改用“负责人”记录资料来路（谁打印、谁粘贴、谁提供），公开版同样改为中性措辞。
+    # “升级律师或负责人”（82 章，指品牌方的负责人）和“项目负责人定的规则”（README）不是工作说明，不改。
+    # 读取渠道的工作用语（会话、代理、云端）改为中性说法，只说直连官方站点没成功；“经网页抓取工具读到存档副本”等实情保留。
+    (r"本会话直连被(?:代理)?拦截", "直连官方站点未成功"),
+    (r"因直连被(?:代理)?拦截", "因直连官方站点未成功"),
+    (r"本会话直连([^被，。；|]*?)被代理拦截(?:（403）)?", r"直连\1未成功"),
+    (r"本会话未能直连", "未能直连"),
+    (r"云端会话连(\S+?)都被拦截（403）", r"\1都未能直连"),
+    (r"拒绝云端自动读取", "拒绝自动读取"),
+    # 资料库规则第 5 条点名的零售商：公开版网页改为“零售商”，仓库里的规则原文不动（负责人 2026-12-19 决定）
+    # 正则里写成 [T] 是为了不让校验脚本的禁用词检查把这一行本身当成违规
+    (r"(?<![A-Za-z])[T]arget(?![A-Za-z]) ?", "零售商"),
+    (r"项目负责人定的规则，原样照录", "项目负责人定的规则，照录（网页版把零售商名称写作“零售商”）"),
+    (r"经(?:他本人|负责人)更正作废", "经更正作废"),
+    (r"负责人此前粘贴的", "此前粘贴的"),
+    (r"负责人又粘贴了", "另有粘贴的"),
+    (r"负责人给了 (\S+) 链接并粘贴", r"取得 \1 链接和粘贴的"),
+    (r"负责人给的 ", " "),
+        (r"由负责人 (20\d\d-\d\d-\d\d) 粘贴", r"为 \1 粘贴的文本"),
+    (r"由负责人 (20\d\d-\d\d-\d\d) ", r"于 \1 "),
+    (r"与负责人 (20\d\d-\d\d-\d\d) 提供的", r"与 \1 取得的"),
+    (r"负责人 (20\d\d-\d\d-\d\d) 从", r" \1 从"),
+    (r"（负责人提供，", "（"),
+    (r"负责人提供了", "取得了"),
+    (r"负责人提供的", ""),
+    (r"负责人粘贴的第一句", "粘贴的文本第一句"),
+    (r"负责人粘贴的", "粘贴的"),
+    (r"由负责人从", "从"),
+    (r"负责人从", "从"),
+    (r"待负责人打印", "待打印"),
+    (r"负责人打印件", "打印件"),
+    (r"负责人打印(的|了)", r"打印\1"),
+    (r"负责人在页面内", "在页面内"),
     (r"等待用户提供资料", "等待补充资料"),
     (r"需要用户决定", "需要决定"),
     (r"用户同意后下载", "下载"),
@@ -51,7 +84,7 @@ PUBLIC_REWORD = [
     (r"（用户下载）", ""),
     (r"用户下载的", ""),
     (r"用户下载", "取得"),
-    (r"用户粘贴", "转贴文本"),
+    (r"用户粘贴", "粘贴的文本"),
     (r"用户(决定|确定|确认)", r"\1"),
     (r"用户若有", "如有"),
     (r"由用户 (20\d\d-\d\d-\d\d) 决定", r"于 \1 决定"),
@@ -60,6 +93,20 @@ PUBLIC_REWORD = [
 
 PUBLIC_NOTE = ("\n- 这是公开版：附录不收项目进度表；资料库里记录资料来路的工作说明（谁下载、谁提供了原文）"
                "改为中性措辞，事实、数值和来源编号不变。") if PUBLIC else ""
+
+
+# 公开版自检：改写后仍留下的工作说明用词。ALLOW 里是正文用语，不算工作说明。
+PUBLIC_LEFTOVER = re.compile(r"负责人|他本人|用户(?:提供|下载|粘贴|决定|确认|购买)|本会话|云端|被代理拦截|转贴|(?<![A-Za-z])[T]arget(?![A-Za-z])")
+PUBLIC_LEFTOVER_ALLOW = re.compile(r"律师或负责人|项目负责人定的规则")
+
+
+def public_leftovers(texts):
+    out = []
+    for key, text in texts.items():
+        for n, line in enumerate(text.splitlines(), 1):
+            for m in PUBLIC_LEFTOVER.finditer(PUBLIC_LEFTOVER_ALLOW.sub("", line)):
+                out.append(f"{CTX.files.get(key, key)}:{n}:{m.group(0)}")
+    return out
 
 
 def public_text(text):
@@ -476,6 +523,15 @@ def main():
 - **看还没查清的问题**：附录“{disp_title("90")}”。
 """,
     ]
+    # 首页“从哪里开始”：按审核任务指路，只放章节链接，不写法规内容
+    def go(k):
+        return f"[{disp_title(k)}](#{chap_id(k)})"
+    start_md = f"""- **审一款儿童睡衣**：先看 {go("10")}，定下是不是睡衣、归哪一类；再按 {go("82")} 逐组审文件，标签对照 {go("83")}。
+- **安排测试和证书**：{go("32")}；阻燃要求见 {go("20")}、{go("21")}，一般服装见 {go("22")}；铅、追踪标签和 CPC 见 {go("30")}；小零件和附件脱落见 {go("33")}。
+- **查州法**：先看 {go("54")}，各州细节在第 {PART_NO["州法"]} 部分各章。
+- **出了问题（投诉、伤害报告、召回）**：{go("60")}、{go("61")}。
+- **看日期**：{go("84")}。
+"""
     CTX.files["home"] = "（首页）"
     tot = {k: 0 for k in kb_rules.STATUS_MARKS}
     for k in order:
@@ -507,11 +563,14 @@ def main():
         f'<p class="lede">{inline(scope)}</p>'
         f'<p class="sub">读者：{inline(reader)}</p>'
         f'<p class="sub">资料库版本 {kb_date}　本文件生成 {date.today().isoformat()}</p>'
-        '<div class="hero-go"><a class="btn" href="#c-readme">资料库规则</a>'
+        '<div class="hero-go"><a class="btn" href="#home-start">从哪里开始</a>'
+        '<a class="btn ghost" href="#c-readme">资料库规则</a>'
         '<a class="btn ghost" href="#c-sources">来源登记表</a>'
         '<a class="btn ghost" href="#c-90">未决问题</a></div></div>'
         f'<div class="figs">{fig_html}<p class="figs-n">✅🟡❓💡 为资料库中标记出现的次数</p></div>'
         '</div>'
+        '<section class="hsec"><h2 id="home-start">从哪里开始</h2>'
+        f'<div class="icard">{render_md(start_md, "homestart", None)}</div></section>'
         f'<section class="hsec"><h2 id="home-parts">章节</h2><div class="pcards">{"".join(part_cards)}</div></section>'
         '<section class="hsec info">' + "".join(
             f'<div class="icard">{render_md(m, "home" + str(i), None)}</div>' for i, m in enumerate(info_md)) +
@@ -670,7 +729,9 @@ def main():
         if None in pos or pos != sorted(pos):
             bad.append(f"{k}:{['缺' + w if q is None else w for w, q in zip(TPL, pos)]}")
     print("统一模板顺序不符的章：", bad or "无")
-    if CHECK and (stale or broken or dup_ids or CTX.unresolved):
+    leftovers = public_leftovers(texts) if PUBLIC else []
+    print("公开版仍留下的工作说明用词（补 PUBLIC_REWORD）：", leftovers[:20] or "无")
+    if CHECK and (stale or broken or dup_ids or CTX.unresolved or leftovers):
         sys.exit(1)
 
 

@@ -17,12 +17,17 @@
 8. 没有像实验室报告号的字符串，没有禁用词（零售商名称）。
    禁用词只在 kb/README.md 和 CLAUDE.md 的“版权与保密规则”小节里允许出现（那里照录的是规则原文）。
 9. 引用 ASTM、AATCC、ISO 等标准的行不写页码（标准只写条款号和数值）。
+10. GitHub Pages 入口齐全：根目录 index.html、.nojekyll、handbook/index.html 都在，根目录 index.html 里的相对链接指向存在的文件；
+    手册 HTML 不从外部加载脚本、样式、图片或框架（单文件、离线可用）。
+11. “截至”日期不晚于今天（按 UTC 放宽一天）；各章“截至”不晚于 00 进度表“更新”日期（手册首页的资料库版本取自那一行），晚了只警告。
+12. 资料库和 README 里没有“待补”“TODO”“TBD”“占位”之类的占位词（只警告）。
 
 Q-、L-、D-、U- 是 90 文件的事项编号，不是来源，不参与第 1、2 项。
 """
 import re
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -336,6 +341,59 @@ for f in repo_files():
         m = BANNED.search(line)
         if m and (allow_level is None or f not in BANNED_ALLOWED_FILES):
             err(r, i, f"出现禁用词“{m.group(0)}”（零售商内部资料不用、不提，见“版权与保密规则”）")
+
+# ---- 检查 10：GitHub Pages 入口 ----
+for name in ("index.html", ".nojekyll", "handbook/index.html"):
+    if not (ROOT / name).exists():
+        err(ROOT / name, 0, "GitHub Pages 入口文件缺失")
+root_index = ROOT / "index.html"
+if root_index.exists():
+    raw = root_index.read_text(encoding="utf-8")
+    targets = re.findall(r'(?:href|src)="([^"]+)"|url=([^"\s;]+)|location\.replace\("([^"]+)"', raw)
+    targets = sorted({next(t for t in g if t) for g in targets})
+    if not any(t.split("#")[0] == "handbook/index.html" for t in targets):
+        err(root_index, 0, "根目录 index.html 没有指向 handbook/index.html")
+    for t in targets:
+        if re.match(r"(https?:|mailto:|#|/)", t):
+            if t.startswith("/"):
+                err(root_index, 0, f"根目录 index.html 用了以 / 开头的绝对路径（Pages 项目站点下会失效）：{t}")
+            continue
+        if not (ROOT / t.split("#")[0]).exists():
+            err(root_index, 0, f"根目录 index.html 的链接指向不存在的文件：{t}")
+handbook_html = ROOT / "handbook" / "index.html"
+if handbook_html.exists():
+    hraw = re.sub(r"<script>.*?</script>|<style>.*?</style>", "", handbook_html.read_text(encoding="utf-8"), flags=re.S)
+    for m in re.finditer(r"<(script|link|img|iframe|object|embed)\b[^>]*>", hraw, re.I):
+        err(handbook_html, 0, "手册 HTML 从外部加载资源（应为单文件、离线可用）：" + m.group(0)[:80])
+    for m in re.finditer(r'href="(?!#|https?:|mailto:)([^"]*)"', hraw):
+        err(handbook_html, 0, f"手册 HTML 有站内相对链接（Pages 上可能失效，应改为 # 锚点或官方链接）：{m.group(1)}")
+
+# ---- 检查 11：“截至”日期 ----
+# 放宽一天：CI 按 UTC 算“今天”，东八区早上 8 点前写当天日期也不误报
+today = (date.today() + timedelta(days=1)).isoformat()
+status_md = KB / "00_project-status.md"
+kb_ver = ""
+if status_md in texts:
+    m = re.search(r"^更新[:：]\s*(20\d\d-\d\d-\d\d)", "\n".join(texts[status_md]), re.M)
+    kb_ver = m.group(1) if m else ""
+for f, lines in texts.items():
+    m = re.search(r"^截至[:：]\s*(20\d\d-\d\d-\d\d)", "\n".join(lines), re.M)
+    if not m:
+        continue
+    if m.group(1) > today:
+        err(f, 0, f"“截至”日期 {m.group(1)} 晚于今天（按 UTC 放宽一天，最晚 {today}）")
+    elif kb_ver and m.group(1) > kb_ver:
+        warn(f, 0, f"“截至” {m.group(1)} 晚于 00 进度表“更新” {kb_ver}（手册首页显示的资料库版本会偏旧）")
+
+# ---- 检查 12：占位词 ----
+# 用引号括起来的（如在说明文字里提到“待补”）不算
+PLACEHOLDER = re.compile(r"(?<!“)(?:待补(?!充)|待写|占位|TODO|TBD|FIXME|XXX)(?!”)")
+for f in sorted(files) + [ROOT / "README.md"]:
+    lines = texts[f] if f in texts else strip_code(f.read_text(encoding="utf-8"))
+    for i, line in enumerate(lines, 1):
+        m = PLACEHOLDER.search(URL_TOKEN.sub("", line))
+        if m:
+            warn(f, i, f"占位词“{m.group(0)}”：公开前补完或改成 ❓ 并登记到 90 文件")
 
 for e in errors:
     print("ERROR   " + e)
