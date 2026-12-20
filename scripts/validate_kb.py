@@ -21,6 +21,8 @@
     手册 HTML 不从外部加载脚本、样式、图片或框架（单文件、离线可用）。
 11. “截至”日期不晚于今天（按 UTC 放宽一天）；各章“截至”不晚于 00 进度表“更新”日期（手册首页的资料库版本取自那一行），晚了只警告。
 12. 资料库和 README 里没有“待补”“TODO”“TBD”“占位”之类的占位词（只警告）。
+13. 登记表“等级”一栏只用 A-法规 / A-指引 / A-标准 / B / C（README 规则 2）；正文带 ✅ 的行，引用的来源不能全是 A-指引、B、C 级
+    （README 规则 3：只有工作人员指引支持的不标 ✅）。州政府机关页面（ST 前缀）暂不查，等 90 文件 D-01 决定。
 
 Q-、L-、D-、U- 是 90 文件的事项编号，不是来源，不参与第 1、2 项。
 """
@@ -133,6 +135,9 @@ if not OPEN_Q.exists():
 
 # ---- 来源登记表（只认 kb/sources.md 一张表）----
 registry = {}          # id -> (file, line)
+grades = {}            # id -> 等级
+GRADES = ("A-法规", "A-指引", "A-标准", "B", "C")
+NOT_FOR_CHECK = {"A-指引", "B", "C"}   # 只靠这些等级的内容不标 ✅
 has_url = set()        # 登记行带官方 URL 的来源编号
 declared_unused = set()
 for f, lines in texts.items():
@@ -159,6 +164,10 @@ for f, lines in texts.items():
             err(f, i, f"来源编号 {sid} 重复登记（第 {registry[sid][1]} 行已有）")
             continue
         registry[sid] = (f, i)
+        grade = c[1].strip() if len(c) > 1 else ""
+        grades[sid] = grade
+        if grade not in GRADES:
+            err(f, i, f"{sid} 等级“{grade}”不在 {'、'.join(GRADES)} 之内（README 规则 2）")
         rest = " | ".join(c[1:])
         if URL.search(rest):
             has_url.add(sid)
@@ -384,6 +393,21 @@ for f, lines in texts.items():
         err(f, 0, f"“截至”日期 {m.group(1)} 晚于今天（按 UTC 放宽一天，最晚 {today}）")
     elif kb_ver and m.group(1) > kb_ver:
         warn(f, 0, f"“截至” {m.group(1)} 晚于 00 进度表“更新” {kb_ver}（手册首页显示的资料库版本会偏旧）")
+
+# ---- 检查 13：✅ 不能只靠工作人员指引或二手来源 ----
+SKIP_MARK_CHECK = {SOURCES, KB / "00_project-status.md", KB / "README.md"}
+for f, lines in texts.items():
+    if f in SKIP_MARK_CHECK:
+        continue
+    for i, line in enumerate(lines, 1):
+        if "✅" not in line:
+            continue
+        ids = [x for x in kb_rules.SRC_REF.findall(line) if x in grades]
+        if not ids or not all(grades[x] in NOT_FOR_CHECK for x in ids):
+            continue
+        if all(x.startswith("ST-") for x in ids):
+            continue  # 州政府机关页面等 D-01 决定
+        err(f, i, f"✅ 行引用的来源全是 A-指引 / B / C 级（{'、'.join(sorted(set(ids)))}）：改 🟡 并写明性质，或补法规来源（README 规则 3）")
 
 # ---- 检查 12：占位词 ----
 # 用引号括起来的（如在说明文字里提到“待补”）不算
