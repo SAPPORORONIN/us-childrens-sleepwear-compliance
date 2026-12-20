@@ -1,12 +1,17 @@
 # 60 召回和向 CPSC 报告
 
-截至：2026-12-19
+截至：2026-12-20
 
 ## 一页结论
 
-- ✅ 消费品安全法第 15(b) 条：制造商、分销商和零售商得到能合理支持“产品不符合 CPSC 执行的任何法律下的规则、标准或禁令”这一结论的信息时，要立即通知 CPSC；CPSC 已被充分告知的除外（RC-01）。
+- ✅ 消费品安全法第 15(b) 条：制造商、分销商和零售商得到能合理支持下列任一结论的信息时，要立即通知 CPSC（RC-01）：
+  1. 不符合适用的消费品安全规则，或不符合 CPSC 依第 2058 条采信的自愿性消费品安全标准；
+  2. 不符合本法或 CPSC 执行的其他法律下的任何规则、规章、标准或禁令；
+  3. 含有可能造成重大产品危害的缺陷；
+  4. 造成严重伤害或死亡的不合理风险。
+- ✅ 唯一的例外是企业实际知道 CPSC 已被充分告知（RC-01）。报告不必等确定，企业可以在报告中不承认、甚至明确否认信息支持上述结论（16 CFR 1115.12(a)，RC-04）。
 - 💡 《易燃织物法》是 CPSC 执行的法律，儿童睡衣不符合 16 CFR 1615、1616 属于这一报告义务的范围。
-- ✅ “立即”指在掌握信息后 24 小时内；为判断是否要报而做的调查一般不超过 10 天（RC-04）。
+- ✅ “立即”指在掌握能合理支持结论的信息后 24 小时内；信息不明显需要报告的，可以做合理迅速的调查评估，一般不超过 10 天；期限不计周末和节假日（16 CFR 1115.14(a)(c)(d)(e)，RC-04）。
 - ✅ 销售不符合适用消费品安全规则（或 CPSC 执行的其他法律下的类似规则、标准、禁令）的产品、不按 15(b) 报告、不提供要求的证书，都是违法行为；销售已公告召回、或卖方知道或应当知道在召回中的产品，也是违法行为（RC-02）。
 - ✅ 民事罚款法定上限为每项违规 10 万美元、一系列相关违规 1,500 万美元，按通胀调整（RC-03）。2022-01-01 之后至 2027-01-01（含当天）发生的违规，现行上限为每项 12 万美元、一系列相关违规 1,715 万美元（RC-06）；2027-01-01 之后（不含当天）发生的违规，为每项 14 万美元、一系列相关违规 2,035 万美元（RC-05）。
 
@@ -21,14 +26,22 @@
 
 > **15 U.S.C. 2064(b)(1)**："fails to comply with an applicable consumer product safety rule or with a voluntary consumer product safety standard" "upon which the Commission has relied under section 2058 of this title;"（RC-01）
 > **15 U.S.C. 2064(b)(2)**：a product that "fails to comply with any other rule, regulation, standard, or ban under this chapter" "or any other Act enforced by the Commission;"（RC-01）
-> **15 U.S.C. 2064(b)**："shall immediately inform the Commission of such failure to comply, of such defect, or of such risk,"（RC-01）
+> **15 U.S.C. 2064(b)(3)**："contains a defect which could create a substantial product hazard described in subsection (a)(2); or"（RC-01）
+> **15 U.S.C. 2064(b)(4)**："creates an unreasonable risk of serious injury or death,"（RC-01）
+> **15 U.S.C. 2064(b)**："shall immediately inform the Commission of such failure to comply, of such defect, or of such risk," "unless such manufacturer, distributor, or retailer has actual knowledge that the Commission has been adequately informed of such defect, failure to comply, or such risk."（RC-01）
+
+- ✅ 按第 (2) 项（不符合其他规则、规章、标准或禁令）提交的报告，不得作为依 15 U.S.C. 1264 对报告人刑事起诉的依据，需要证明故意欺诈或误导的罪行除外（RC-01）。
 
 ### 2. 报告时限（16 CFR 1115）
 
 > **16 CFR 1115.14(e)**："Immediately, that is, within 24 hours, after a subject firm has obtained information"（RC-04）
 > **16 CFR 1115.14(d)**："This investigation and evaluation should not exceed 10 days"（RC-04）
 
+> **16 CFR 1115.14(e)**："If a firm elects to conduct an investigation in order to evaluate the existence of reportable information, the 24-hour period begins when the firm has information which reasonably supports the conclusion"（RC-04）
+
 - ✅ 企业能证明更长的调查时间合理的，可以超过 10 天（RC-04）。
+- ✅ 期限计算不计周末和节假日；调查中途已经掌握能合理支持结论的信息的，24 小时从那时起算，不必等调查结束；企业也可以不调查、直接报告（1115.14(a)(e)，RC-04）。
+- ✅ 委员会按“合理审慎的制造商（含进口商）、分销商、零售商应当知道的”来认定企业知道什么；企业内能理解信息意义的员工收到的安全信息，视为企业已知，正常情况下 5 天内应传到首席执行官或负责 15(b) 报告的人（1115.12(e)、1115.14(b)，RC-04）。
 
 ### 3. 违法行为（15 U.S.C. 2068(a)）
 
