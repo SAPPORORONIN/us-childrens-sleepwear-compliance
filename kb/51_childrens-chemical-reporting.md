@@ -29,7 +29,10 @@
 > **RCW 70A.430.010(4)(a)(iv)**："A product designed or intended by the manufacturer to help a child with sucking or teething, to facilitate sleep, relaxation, or the feeding of a child, or to be worn as clothing by children;"（ST-11）
 > **RCW 70A.430.020(1)**："Beginning July 1, 2009, no manufacturer, wholesaler, or retailer may manufacture, knowingly sell, offer for sale, distribute for sale, or distribute for use in this state a children's product or product component containing the following:"（ST-11）
 
-下表各行只有华盛顿生态部申报页支持（ST-13），是州主管部门说明页，非法规原文，所以标 🟡；申报条款的法规原文还没登记。
+- ✅ CHCC 清单本身在 WAC 173-334-130：含有清单化学品的儿童产品部件要按 WAC 173-334-080 申报；清单只能通过修订本条规章改动（ST-42）。
+- ✅ 清单版本：现行 WAC 173-334-130 的沿革写 WSR 17-20-050，2017-09-29 提交，2017-10-30 生效；表中共 85 种化学品（ST-42，按表逐行数出；有无在途修订本批未查）。
+
+下表各行只有华盛顿生态部申报页支持（ST-13），是州主管部门说明页，非法规原文，所以标 🟡；申报门槛和时间的法规原文（WAC 173-334-080 等）还没登记。
 
 | 项目 | 要求 | 来源 |
 |---|---|---|
@@ -104,4 +107,4 @@
 
 ## 来源
 
-ST-11、ST-12、ST-13、ST-14、ST-15、ST-16、ST-18、CP-01、CP-07
+ST-11、ST-12、ST-13、ST-14、ST-15、ST-16、ST-18、ST-42、CP-01、CP-07
